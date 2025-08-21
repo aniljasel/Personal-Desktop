@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  body {
+    background: #1e3a8a;
+    min-height: 100vh;
+    @apply font-win11;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .win11-glass {
+    /* Remove all border-radius */
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 0px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .win11-tile {
+    @apply win11-glass p-4 flex flex-col items-center shadow-lg transition-all duration-300 ease-out transform;
+    border-radius: 0px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Windows 11 style animations */
+@keyframes window-pop {
+  0% { 
+    transform: scale(0.95) translateY(10px); 
+    opacity: 0; 
+  }
+  100% { 
+    transform: scale(1) translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes fade-in {
+  0% { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-scale-in {
+  animation: window-pop 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Windows 11 focus styles */
+.win11-window-focus {
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5), 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-duration: 200ms;
+}
+
+/* Button hover effects */
+button {
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Remove border-radius from all windows */
+.win11-glass,
+.win11-window {
+  border-radius: 0px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Smoother scrollbar for project cards if content overflows */
+.win11-window ::-webkit-scrollbar {
+  width: 10px;
+}
+.win11-window ::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 12px;
+}
+
+/* Responsive project window padding & fixes */
+@media (max-width: 768px) {
+  .win11-window {
+    padding: 12px !important;
+  }
+  .win11-glass {
+    padding: 8px !important;
+  }
+}
