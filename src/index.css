@@ -5,28 +5,50 @@
 @layer base {
   html {
     font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white
   }
   body {
     background: #1e3a8a;
     min-height: 100vh;
     @apply font-win11;
     overflow: hidden;
+    color: white;
   }
 }
 
 @layer components {
   .win11-glass {
     /* Remove all border-radius */
-    background: rgba(255,255,255,0.95);
     box-shadow: 0 8px 32px 0 rgba(31,38,135,0.15);
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(25px);
     border-radius: 0px;
-    border: 1px solid rgba(255,255,255,0.3);
+    border: 1.5px solid rgba(255,255,255,0.3);
   }
   .win11-tile {
     @apply win11-glass p-4 flex flex-col items-center shadow-lg transition-all duration-300 ease-out transform;
     border-radius: 0px;
   }
+  .win11-window {
+    -webkit-box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.7), inset 0 0 3px 1px rgba(255, 255, 255, 0.7);
+    box-shadow: inset 6px 6px 0px -6px rgba(255, 255, 255, 0.7), inset 0 0 8px 1px rgba(255, 255, 255, 0.7);
+  }
+}
+
+.win11-glass {
+  border-radius: 0px !important;
+  margin-bottom: 0 !important;
+}
+
+.win11-window {
+  border-radius: 20px !important;
+  margin-bottom: 0 !important;
+}
+
+.bg-white\/95 {
+  background: transparent;
+  color: white;
+  -webkit-box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.7), inset 0 0 3px 1px rgba(255, 255, 255, 0.7);
+  /* box-shadow: inset 6px 6px 0px -6px rgba(255, 255, 255, 0.7), inset 0 0 8px 1px rgba(255, 255, 255, 0.7); */
 }
 
 ::-webkit-scrollbar {
@@ -98,6 +120,7 @@
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
   transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   transition-duration: 200ms;
+  color: white;
 }
 
 /* Button hover effects */
@@ -113,21 +136,64 @@ button:active {
   transform: translateY(0);
 }
 
-/* Remove border-radius from all windows */
-.win11-glass,
-.win11-window {
-  border-radius: 0px !important;
-  margin-bottom: 0 !important;
-}
-
 /* Smoother scrollbar for project cards if content overflows */
 .win11-window ::-webkit-scrollbar {
   width: 10px;
 }
 .win11-window ::-webkit-scrollbar-thumb {
-  background: #a3a3a3;
+  background: white;
   border-radius: 12px;
 }
+
+/* Updated CSS */
+.text-gray-700,
+.text-gray-800,
+.text-win11accent,
+.text-win11accent2 {
+  color: white;
+}
+.bg-white\/90,
+.bg-gray-900\/95,
+.bg-white\/80 {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+}
+.bg-blue-50 {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.3);
+}
+.bg-gray-50,
+.bg-white {
+  background: transparent;
+  backdrop-filter: blur(25px);
+}
+.bg-blue-600 {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+.border-2{
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 15px;
+}
+.rounded-lg {
+  border-radius: 15px;
+}
+.duration-200 {
+  display: flex;
+  transition-duration: 200ms;
+  gap: 10px;
+}
+.bg-white\/95{
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+}
+
+
 
 /* Responsive project window padding & fixes */
 @media (max-width: 768px) {
@@ -138,3 +204,10 @@ button:active {
     padding: 8px !important;
   }
 }
+
+@media (min-width: 768px) {
+  .md\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+

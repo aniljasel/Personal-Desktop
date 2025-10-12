@@ -70,7 +70,6 @@ const Projects = () => (
                 min-w-[701px]:w-[370px] min-w-[701px]:flex-1
               `}
               style={{
-                height: "100%",
                 maxWidth: "400px",
                 margin: "0 auto",
               }}

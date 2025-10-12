@@ -88,7 +88,7 @@ const ChatBotPanel = ({
 
   return (
     <div className="fixed bottom-16 right-6 z-50 shadow-2xl animate-fade-in w-full max-w-md bg-white border border-gray-300 flex flex-col"
-      style={{ height: 450, borderRadius: 0 }}>
+      style={{ height: 450, borderRadius: "20px" }}>
       {/* Header */}
       <div className="flex items-center justify-between p-3 border-b">
         <div className="flex items-center gap-2 font-medium">
@@ -99,7 +99,7 @@ const ChatBotPanel = ({
           onClick={onClose}
           className="hover:bg-gray-100 p-1 transition"
           aria-label="Close Chat"
-          style={{ borderRadius: 0 }}
+          style={{ borderRadius: "10px" }}
         >
           <span className="sr-only">Close</span>
           <svg width={22} height={22} stroke="currentColor" className="text-gray-500"><line x1="6" y1="6" x2="16" y2="16" strokeWidth={2}/><line x1="16" y1="6" x2="6" y2="16" strokeWidth={2}/></svg>
@@ -118,9 +118,9 @@ const ChatBotPanel = ({
                 "px-3 py-2 max-w-[75%] whitespace-pre-line " +
                 (msg.role === "user"
                   ? "bg-blue-600 text-white"
-                  : "bg-white border border-gray-300 text-gray-800")
+                  : "border border-gray-300 text-gray-800")
               }
-              style={{ borderRadius: 0 }}>
+              style={{ borderRadius: "10px" }}>
                 {msg.content}
               </div>
             </div>
@@ -129,7 +129,7 @@ const ChatBotPanel = ({
         </div>
         {error && (
           <div className="text-xs text-red-600 mt-2 text-center p-2 bg-red-50"
-            style={{ borderRadius: 0 }}>
+            style={{ borderRadius: "10px", border: "1px solid #fca5a5" }}>
             {error}
           </div>
         )}
@@ -151,13 +151,13 @@ const ChatBotPanel = ({
           onChange={e => setInput(e.target.value)}
           disabled={loading}
           autoFocus
-          style={{ borderRadius: 0 }}
+          style={{ borderRadius: "10px", background: "transparent"}}
         />
         <button
           className={`px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 ${loading || !input ? "opacity-60 cursor-not-allowed" : ""}`}
           disabled={loading || !input}
           type="submit"
-          style={{ borderRadius: 0 }}
+          style={{ borderRadius: "10px" }}
         >Send</button>
       </form>
     </div>
